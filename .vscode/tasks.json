@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MyGo: 启动开发模式 (dev)",
+      "type": "shell",
+      "command": "CGO_ENABLED=0 go tool mygo dev",
+      "isBackground": true,
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "MyGo: 运行原生 UI 测试",
+      "type": "shell",
+      "command": "CGO_ENABLED=0 go test -v ./...",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": "$go"
+    },
+    {
+      "label": "MyGo: 静态检查 (mygo vet)",
+      "type": "shell",
+      "command": "CGO_ENABLED=0 go tool mygo vet .",
+      "problemMatcher": "$go"
+    },
+    {
+      "label": "MyGo: 打包桌面应用 (build)",
+      "type": "shell",
+      "command": "CGO_ENABLED=0 go tool mygo build",
+      "problemMatcher": "$go"
+    }
+  ]
+}
